@@ -40,6 +40,10 @@ function ENT:Initialize()
 		self:SetUseType( SIMPLE_USE )
 		self:SetBeingUsed(false)
 		local PerkData = nzPerks:Get(self:GetPerkID())
+		if not PerkData then
+		    self:Remove()
+			return
+		end
 		self:SetPrice(PerkData.price)
 	end
 end
@@ -56,6 +60,8 @@ end
 
 function ENT:Update()
 	local PerkData = nzPerks:Get(self:GetPerkID())
+	if not PerkData then return end
+	
 	local skinmodel = PerkData.model
 	if skinmodel then
 		self:SetModel(skinmodel)
@@ -65,7 +71,7 @@ function ENT:Update()
 			self:SetSkin(PerkData.off_skin or 1)
 		end
 	else
-		self:SetModel(PerkData and (self:IsOn() and PerkData.on_model or PerkData.off_model) or "")
+		self:SetModel((self:IsOn() and PerkData.on_model or PerkData.off_model) or "")
 	end
 end
 
@@ -79,6 +85,7 @@ local MachinesNoDrink = {
 
 function ENT:Use(activator, caller)
 	local PerkData = nzPerks:Get(self:GetPerkID())
+	if not PerkData then return end
 	
 	if self:IsOn() then
 		local price = self:GetPrice()

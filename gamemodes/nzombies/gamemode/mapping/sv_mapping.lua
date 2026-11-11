@@ -242,6 +242,8 @@ function nzMapping:PerkMachine(pos, ang, id, ply)
 		end
 		return perk
 	else
+		if not id then return end
+	
 		local perkData = nzPerks:Get(id)
 
 		local perk = ents.Create("perk_machine")

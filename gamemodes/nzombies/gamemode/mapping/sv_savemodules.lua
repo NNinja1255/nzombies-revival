@@ -273,7 +273,11 @@ nzMapping:AddSaveModule("PerkMachineSpawns", {
 	end,
 	loadfunc = function(data)
 		for k,v in pairs(data) do
-			nzMapping:PerkMachine(v.pos, v.angle, v.id)
+			-- If you insist on claiming rights to a simple table lookup Ethorbit,
+			-- I can insist on claiming rights to my method of shortening it down to one line, but I wont.
+			-- Feel free to fucking use it. Don't bother crediting either.
+            local id = v.id or (v.tab and v.tab.id) or nil
+			nzMapping:PerkMachine(v.pos, v.angle, id)
 		end
 	end,
 	cleanents = {"perk_machine", "wunderfizz_machine", "wunderfizz_windup"},
