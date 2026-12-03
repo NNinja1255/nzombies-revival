@@ -49,7 +49,7 @@ nzConfig.ValidEnemies = {
 				end
 			end
 		end,
-		MapTailored = nil
+		ConfigTailoredMapName = nil
 	},
 	["nz_zombie_special_burning"] = {
 		Valid = true,
@@ -74,7 +74,7 @@ nzConfig.ValidEnemies = {
 				end
 			end
 		end,
-		MapTailored = nil
+		ConfigTailoredMapName = nil
 	},
 	["nz_zombie_special_dog"] = {
 		Valid = true,
@@ -100,7 +100,7 @@ nzConfig.ValidEnemies = {
 				end
 			end
 		end,
-		MapTailored = nil
+		ConfigTailoredMapName = nil
 	},
 }
 
