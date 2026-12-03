@@ -48,7 +48,8 @@ nzConfig.ValidEnemies = {
 					attacker:GivePoints(50)
 				end
 			end
-		end
+		end,
+		MapTailored = nil
 	},
 	["nz_zombie_special_burning"] = {
 		Valid = true,
@@ -72,7 +73,8 @@ nzConfig.ValidEnemies = {
 					attacker:GivePoints(50)
 				end
 			end
-		end
+		end,
+		MapTailored = nil
 	},
 	["nz_zombie_special_dog"] = {
 		Valid = true,
@@ -97,7 +99,8 @@ nzConfig.ValidEnemies = {
 					attacker:GivePoints(50)
 				end
 			end
-		end
+		end,
+		MapTailored = nil
 	},
 }
 
@@ -140,7 +143,9 @@ hook.Add("Initialize", nzname .. "Initialize2", function()
 					attacker:GivePoints(50)
 				end
 			end
-		end
+		end,
+		-- nil means the zombie was made to be used anywhere, specifying a map name means the zombie was tailored for a config that uses said map.
+		ConfigTailoredMapName = nil
     }
 end)
 ]]

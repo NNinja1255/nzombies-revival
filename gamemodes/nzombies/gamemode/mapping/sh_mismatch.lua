@@ -263,6 +263,13 @@ CreateMismatchCheck("Map Settings", function()
 	
 	local boss = settings.bosstype
 	if !nzRound.BossData[boss] and boss != "None" and boss != nil then tbl["bosstype"] = boss end
+	
+	if nzConfig.ValidEnemies[zombie]
+		and isstring(nzConfig.ValidEnemies[zombie].ConfigTailoredMapName)
+		and nzConfig.ValidEnemies[zombie].ConfigTailoredMapName ~= game.GetMap()
+	then
+		chat.AddText("WARNING: Selected zombie type was tailored for a config using map "..nzConfig.ValidEnemies[zombie].ConfigTailoredMapName..". Certain features of this zombie may not work. Proceed with caution.")
+	end
 
 	return tbl
 
