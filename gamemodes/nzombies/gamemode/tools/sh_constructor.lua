@@ -8,6 +8,6 @@ if CLIENT then
 	nzTools.SavedData = nzTools.SavedData or {}
 	
 	if not ConVarExists("nz_hide_config_tailored_zombies") then 
-		CreateClientConVar("nz_hide_config_tailored_zombies", 0, true, false, "Hides zombies tailored for a certain config from being selectable in the settings if not on the same map the config uses.", 0, 1)
+		CreateClientConVar("nz_hide_config_tailored_zombies", 1, true, false, "Hides zombies tailored for a certain config from being selectable in the settings if not on the same map the config uses.", 0, 1)
 	end
 end
