@@ -47,7 +47,9 @@ nzMapping:AddSaveModule("ZedSpawns", {
 	end,
 	loadfunc = function(data)
 		for k,v in pairs(data) do
-			nzMapping:ZedSpawn(v.pos, v.link)
+			if not v.master then
+				nzMapping:ZedSpawn(v.pos, v.link)
+			end
 		end
 	end,
 	cleanents = {"nz_spawn_zombie_normal"}, -- Simply clean entities of this type
@@ -66,7 +68,9 @@ nzMapping:AddSaveModule("ZedSpecialSpawns", {
 	end,
 	loadfunc = function(data)
 		for k,v in pairs(data) do
-			nzMapping:ZedSpecialSpawn(v.pos, v.link)
+			if not v.master then
+				nzMapping:ZedSpecialSpawn(v.pos, v.link)
+			end
 		end
 	end,
 	cleanents = {"nz_spawn_zombie_special"},

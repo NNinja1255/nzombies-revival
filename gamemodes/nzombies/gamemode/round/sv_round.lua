@@ -298,7 +298,7 @@ function nzRound:Think()
 	end
 
 	-- this will trigger if no more zombies will spawn, but more are required to end a round
-	if zombiesToSpawn == 0 and self:GetZombiesKilled() + numzombies < self:GetZombiesMax() then
+	if zombiesToSpawn <= 0 and self:GetZombiesKilled() + numzombies < self:GetZombiesMax() then
 		if self:GetNormalSpawner() then
 			self:GetNormalSpawner():SetZombiesToSpawn(self:GetZombiesMax() - (self:GetZombiesKilled() + numzombies))
 			DebugPrint(2, "Spawned additional normal zombies because the wave was underspawning.")
