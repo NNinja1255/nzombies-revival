@@ -171,13 +171,6 @@ nzTools:CreateTool("settings", {
 			if !valz["RBoxWeps"] or table.Count(valz["RBoxWeps"]) < 1 then data.rboxweps = nil else data.rboxweps = valz["RBoxWeps"] end
 			if !valz["WMPerks"] or !valz["WMPerks"][1] then data.wunderfizzperks = nil else data.wunderfizzperks = valz["WMPerks"] end
 			PrintTable(data)
-			
-			if nzConfig.ValidEnemies[valz["Row9"]]
-				and isstring(nzConfig.ValidEnemies[valz["Row9"]].ConfigTailoredMapName)
-				and nzConfig.ValidEnemies[valz["Row9"]].ConfigTailoredMapName ~= game.GetMap()
-			then
-				chat.AddText("WARNING: Selected zombie type was tailored for a config using map "..nzConfig.ValidEnemies[valz["Row9"]].ConfigTailoredMapName..". Certain features of this zombie may not work. Proceed with caution.")
-			end
 
 			nzMapping:SendMapData( data )
 		end

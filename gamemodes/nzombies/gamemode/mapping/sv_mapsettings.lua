@@ -52,6 +52,13 @@ function nzMapping:LoadMapSettings(data)
 	end
 	if data.zombietype then
 		nzMapping.Settings.zombietype = data.zombietype or "nz_zombie_walker"
+		
+		if nzConfig.ValidEnemies[data.zombietype]
+			and isstring(nzConfig.ValidEnemies[data.zombietype].ConfigTailoredMapName)
+			and nzConfig.ValidEnemies[data.zombietype].ConfigTailoredMapName ~= game.GetMap()
+		then
+			PrintMessage(HUD_PRINTTALK, "WARNING: Selected zombie type was tailored for a config using map "..nzConfig.ValidEnemies[data.zombietype].ConfigTailoredMapName..". Certain features of this zombie may not work. Proceed with caution.")
+		end
 	end
 	if data.specialroundtype then
 		nzMapping.Settings.specialroundtype = data.specialroundtype or "Hellhounds"
