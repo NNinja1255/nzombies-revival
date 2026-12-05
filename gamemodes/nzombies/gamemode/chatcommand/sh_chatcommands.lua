@@ -242,6 +242,56 @@ nzChatCommand.Add("/giveperk", SERVER, function(ply, text)
 	end
 end, false, "[playerName] perkID   Give a perk to yourself or another player.")
 
+nzChatCommand.Add("/removeperk", SERVER, function(ply, text)
+	local plyToGiv = player.GetByName(text[1])
+
+	local perk
+
+	if !plyToGiv then
+		perk = text[1]
+		plyToGiv = ply
+	else
+		perk = text[2]
+	end
+	if IsValid(plyToGiv) and plyToGiv:Alive() and (plyToGiv:IsPlaying() or nzRound:InState(ROUND_CREATE)) then
+		if nzPerks:Get(perk) then
+			if plyToGiv:HasPerk(perk) then
+				plyToGiv:RemovePerk(perk, true)
+			else
+				ply:ChatPrint("[NZ] Player does not have perk.")
+			end
+		else
+			ply:ChatPrint("[NZ] No valid perk provided.")
+		end
+	else
+		ply:ChatPrint("[NZ] They player you have selected is either not valid or not alive.")
+	end
+end, false, "[playerName] perkID   Remove a perk to yourself or another player.")
+
+nzChatCommand.Add("/pap", SERVER, function(ply, text) -- From nZR
+	if IsValid(ply) and ply:IsAdmin() then
+		local wep = ply:GetActiveWeapon()
+		if IsValid(wep) and (wep.OnPaP or wep.NZPaPReplacement) then
+			if wep.NZPaPReplacement then
+				local wep2 = ply:Give(wep.NZPaPReplacement)
+				wep2:ApplyNZModifier("pap")
+				ply:SelectWeapon(wep2:GetClass())
+				ply:StripWeapon(wep:GetClass())
+			else
+				local wepClass = wep:GetClass()
+
+				ply:StripWeapon(wepClass)
+
+				local newWep = ply:Give(wepClass)
+				if IsValid(newWep) then
+					newWep:ApplyNZModifier("pap")
+					ply:SelectWeapon(wepClass)
+				end
+			end
+		end
+	end
+end, false, "Applys 'pap' modifier to currently held weapon. Type a number after to also set its pack-a-punch tier.")
+
 nzChatCommand.Add("/targetpriority", SERVER, function(ply, text)
 	local plyToGiv
 	local strstart, strend = string.find(text[1], "entity(", 1, true)
