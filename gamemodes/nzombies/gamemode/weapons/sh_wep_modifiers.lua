@@ -541,39 +541,6 @@ end, function(wep)
 		wep.CanAttach = function()
 			return false
 		end
-		wep.SetTFAAttachment = function(cat, id, nw, force)
-			if ( not wep.Attachments[cat] ) then return false end
-			if id ~= wep.Attachments[cat].sel then
-				local att_old = TFA.Attachments[ wep.Attachments[cat].atts[ wep.Attachments[cat].sel ] or -1 ]
-				if att_old then
-					att_old:Detach( wep )
-				end
-
-				local att_neue = TFA.Attachments[ wep.Attachments[cat].atts[ id ] or -1 ]
-				if att_neue then
-					att_neue:Attach( wep )
-				end
-			end
-			wep:ClearStatCache()
-			if id ~= nil then
-				wep.Attachments[cat].sel = id
-			else
-				qwp.Attachments[cat].sel = nil
-			end
-			wep:BuildAttachmentCache()
-			if nw then
-				net.Start("TFA_Attachment_Set")
-				net.WriteEntity(wep)
-				net.WriteInt(cat,8)
-				net.WriteInt( id or -1 ,5)
-				if SERVER then
-					net.Broadcast()
-				elseif CLIENT then
-					net.SendToServer()
-				end
-			end
-			return true
-		end
 	end
 end)
 ]]
