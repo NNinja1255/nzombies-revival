@@ -573,6 +573,7 @@ end
 
 if CLIENT then
 	CreateClientConVar("nz_papcamo", 1, true, false, "Sets whether Pack-a-Punch applies a camo to your viewmodel")
+	local cvar_papcamo_mat = CreateClientConVar("nz_papcamo_material", "models/XQM/LightLinesRed_tool", true, false, "Sets the material that will appear for the Pack-a-Punch camo")
 
 	local function PaPCamoUpdate(vm, old, new)
 		if !IsValid(LocalPlayer()) then return end
@@ -583,8 +584,9 @@ if CLIENT then
 		if IsValid(view) then
 			view:SetSubMaterial()
 			if !GetConVar("nz_papcamo"):GetBool() then return end
-			if not wep.nzPaPCamo then
-				wep.nzPaPCamo = "models/XQM/LightLinesRed_tool"
+			if not wep.nzPaPCamo or wep.nzNoCustomCamo then
+				wep.nzNoCustomCamo = true
+				wep.nzPaPCamo = cvar_papcamo_mat:GetString()
 			end
 			if wep.PaPCamo then -- You can also use a function
 				wep:PaPCamo(view)
