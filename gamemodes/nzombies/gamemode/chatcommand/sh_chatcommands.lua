@@ -268,7 +268,7 @@ nzChatCommand.Add("/removeperk", SERVER, function(ply, text)
 	end
 end, false, "[playerName] perkID   Remove a perk to yourself or another player.")
 
-nzChatCommand.Add("/pap", SERVER, function(ply, text) -- From nZR
+nzChatCommand.Add("/pap", SERVER, function(ply) -- From nZR
 	if IsValid(ply) and ply:IsAdmin() then
 		local wep = ply:GetActiveWeapon()
 		if IsValid(wep) and (wep.OnPaP or wep.NZPaPReplacement) then
@@ -290,7 +290,7 @@ nzChatCommand.Add("/pap", SERVER, function(ply, text) -- From nZR
 			end
 		end
 	end
-end, false, "Applys 'pap' modifier to currently held weapon. Type a number after to also set its pack-a-punch tier.")
+end, false, "Applys 'pap' modifier to currently held weapon.")
 
 nzChatCommand.Add("/targetpriority", SERVER, function(ply, text)
 	local plyToGiv
