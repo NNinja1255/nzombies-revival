@@ -591,14 +591,9 @@ if CLIENT then
 			if wep.PaPCamo then -- You can also use a function
 				wep:PaPCamo(view)
 			elseif wep.PaPMats2 then -- Will be generated if not defined in the weapon file
-				timer.Simple(0.01, function()
-					if wep and wep.PaPMats2 then
-						for k,v in pairs(wep.PaPMats2) do
-							view:SetSubMaterial(k, wep.nzPaPCamo)
-						end
-						
-					end
-				end)
+				for k,v in pairs(wep.PaPMats2) do
+					view:SetSubMaterial(k, wep.nzPaPCamo)
+				end
 			end
 		end
 	end
