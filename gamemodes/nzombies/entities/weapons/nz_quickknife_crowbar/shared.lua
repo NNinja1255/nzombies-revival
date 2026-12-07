@@ -186,9 +186,18 @@ end
 function SWEP:Hit( traceHit, pPlayer )
 
 	local vecSrc = pPlayer:GetShootPos();
+	local vecDirection = pPlayer:GetAimVector();
 
 	if ( SERVER ) then
-		pPlayer:TraceHullAttack( vecSrc, traceHit.HitPos, Vector( -5, -5, -5 ), Vector( 5, 5, 36 ), self:GetDamageForActivity(), self.Primary.DamageType, self.Primary.Force );
+		--pPlayer:TraceHullAttack( vecSrc, vecSrc + ( vecDirection * self:GetRange() ), Vector( -5, -5, -5 ), Vector( 5, 5, 36 ), self:GetDamageForActivity(), self.Primary.DamageType, self.Primary.Force );
+		local dmginfo = DamageInfo();
+		dmginfo:SetAttacker( pPlayer );
+		dmginfo:SetInflictor( self );
+		dmginfo:SetDamage( self:GetDamageForActivity() );
+		dmginfo:SetDamageType( self.Primary.DamageType );
+		dmginfo:SetDamageForce( vecDirection * self:GetDamageForActivity() * 300 * self.Primary.Force );
+		
+		traceHit.Entity:TakeDamageInfo( dmginfo );
 	end
 
 	// self:AddViewKick();

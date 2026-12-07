@@ -119,9 +119,18 @@ function SWEP:PrimaryAttack()
 		end
 
 		local vecSrc = ply:GetShootPos()
+		local vecDirection = ply:GetAimVector()
 
 		if ( SERVER ) then
-			ply:TraceHullAttack( vecSrc, traceHit.HitPos, Vector( -5, -5, -5 ), Vector( 5, 5, 36 ), self.Primary.Damage, self.Primary.DamageType, self.Primary.Force )
+			--ply:TraceHullAttack( vecSrc, vecSrc + ( vecDirection * self:GetRange() ), Vector( -5, -5, -5 ), Vector( 5, 5, 36 ), self.Primary.Damage, self.Primary.DamageType, self.Primary.Force )
+			local dmginfo = DamageInfo()
+			dmginfo:SetAttacker( ply )
+			dmginfo:SetInflictor( self )
+			dmginfo:SetDamage( self.Primary.Damage )
+			dmginfo:SetDamageType( self.Primary.DamageType )
+			dmginfo:SetDamageForce( vecDirection * self.Primary.Damage * 300 * self.Primary.Force )
+			
+			traceHit.Entity:TakeDamageInfo( dmginfo )
 		end
 
 		return
