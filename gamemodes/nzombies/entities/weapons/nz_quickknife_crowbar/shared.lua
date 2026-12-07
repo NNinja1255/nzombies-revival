@@ -74,7 +74,12 @@ function SWEP:PrimaryAttack()
 	local trace			= {}
 		trace.start		= vecSrc
 		trace.endpos	= vecSrc + ( vecDirection * self:GetRange() )
-		trace.filter	= pPlayer
+		trace.filter  = function( ent )
+			if ( ent == pPlayer ) then return false end
+			if ( ent:GetClass() == "breakable_entry" ) then return false end
+			
+			return true
+		end
 
 	local traceHit		= util.TraceLine( trace )
 
