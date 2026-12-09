@@ -12,10 +12,13 @@ function ENT:SetupDataTables()
 
 	self:NetworkVar( "String", 0, "Gun" )
 	self:NetworkVar( "Bool", 0, "GiveOnTouch" )
+	self:NetworkVar( "Bool", 1, "Activated" )
 	
 end
 
 function ENT:Initialize()
+
+	self:SetActivated(false)
 	
 	--self:PhysicsInit(SOLID_VPHYSICS)
 	if SERVER then
@@ -47,11 +50,19 @@ function ENT:Initialize()
 		end
 	end)]]
 	self.RemoveTime = CurTime() + 30
+	
+	timer.Simple(0, function()
+		if IsValid(self) then
+			self:SetActivated(true)
+		end
+	end)
 end
 
 if SERVER then
 	
 	function ENT:StartTouch(hitEnt)
+		if not self:GetActivated() then return end
+		
 		if (hitEnt:IsValid() and hitEnt:IsPlayer()) then
 			self:GiveGun(hitEnt)
 		end

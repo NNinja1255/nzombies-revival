@@ -10,12 +10,12 @@ ENT.Instructions	= ""
 
 function ENT:SetupDataTables()
 	self:NetworkVar( "String", 0, "PowerUp" )
-	self:NetworkVar( "Bool", 1, "PowerUpActive" )
+	self:NetworkVar( "Bool", 1, "Activated" )
 end
 
 function ENT:Initialize()
 
-	self:SetPowerUpActive(false)
+	self:SetActivated(false)
 
 	--self:SetPowerUp("dp")
 	--self:SetModelScale(nzPowerUps:Get(self:GetPowerUp()).scale, 1)
@@ -23,8 +23,8 @@ function ENT:Initialize()
 	--self:PhysicsInit(SOLID_VPHYSICS)
 	self:PhysicsInitSphere(60, "default_silent")
 	self:SetMoveType(MOVETYPE_NONE)
-	self:SetSolid(SOLID_NONE)
 	self:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
+	self:SetSolid(SOLID_NONE)
 	if SERVER then
 		self:SetTrigger(true)
 		self:SetUseType(SIMPLE_USE)
@@ -66,20 +66,20 @@ function ENT:Initialize()
 	
 	local nearest = self:FindNearestPlayer(self:GetPos())
 	
-	if IsValid(nearest) and not self:GetPowerUpActive() then
+	if IsValid(nearest) then
 		self:OOBTest(nearest)
 	end
 	
 	timer.Simple(0, function()
 		if IsValid(self) then
-			self:SetPowerUpActive(true)
+			self:SetActivated(true)
 		end
 	end)
 end
 
 if SERVER then
 	function ENT:StartTouch(hitEnt)
-		if not self:GetPowerUpActive() then return end
+		if not self:GetActivated() then return end
 	
 		if (hitEnt:IsValid() and hitEnt:IsPlayer()) then
 			nzPowerUps:Activate(self:GetPowerUp(), hitEnt, self)

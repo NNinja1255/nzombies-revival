@@ -11,14 +11,18 @@ ENT.Instructions	= ""
 function ENT:SetupDataTables()
 	self:NetworkVar( "Bool", 0, "Empty" )
 	self:NetworkVar( "Bool", 1, "Shared" )
+	self:NetworkVar( "Bool", 1, "Activated" )
 end
 
 function ENT:Initialize()
+
+	self:SetActivated(false)
 	
 	--self:PhysicsInit(SOLID_VPHYSICS)
 	self:SetModel("models/nzpowerups/perk_bottle.mdl")
 	self:PhysicsInitSphere(60, "default_silent")
 	self:SetMoveType(MOVETYPE_NONE)
+	self:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
 	self:SetSolid(SOLID_NONE)
 	if SERVER then
 		self:SetTrigger(true)
@@ -55,10 +59,18 @@ function ENT:Initialize()
 		privateBottles = tempPrivate
 		sharedBottles = tempShared
 	end
+	
+	timer.Simple(0, function()
+		if IsValid(self) then
+			self:SetActivated(true)
+		end
+	end)
 end
 
 if SERVER then
 	function ENT:StartTouch(hitEnt)
+		if not self:GetActivated() then return end
+		
 		if (hitEnt:IsValid() and hitEnt:IsPlayer()) then
 		if self:GetEmpty() and hitEnt.SetPerkLimit then
 			if self:GetShared() then

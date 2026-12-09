@@ -21,6 +21,7 @@ function ENT:Initialize()
 	--self:PhysicsInit(SOLID_VPHYSICS)
 	self:PhysicsInitSphere(60, "default_silent")
 	self:SetMoveType(MOVETYPE_NONE)
+	self:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
 	self:SetSolid(SOLID_NONE)
 	if SERVER then
 		self:SetTrigger(true)
