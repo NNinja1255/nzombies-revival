@@ -100,7 +100,9 @@ function SWEP:PostDrawViewModel()
 end
 
 function SWEP:NZSpecialHolster(wep)
-	self.Owner:RemovePowerUp("death_machine")
+	if self.Owner.RemovePowerUp then
+		self.Owner:RemovePowerUp("death_machine")
+	end
 	return true
 end
 
