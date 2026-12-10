@@ -97,7 +97,7 @@ if SERVER then
 				end
 			end
 			timer.Simple(0.5, function()
-				if revivor:GetWeapon("nz_revive_morphine") then
+				if IsValid(revivor) and revivor:GetWeapon("nz_revive_morphine") then
 					revivor:StripWeapon("nz_revive_morphine") -- Remove the viewmodel again
 				end
 			end)
@@ -147,10 +147,10 @@ if SERVER then
 		if !nzRevive.Players[id] then return end -- Not even downed
 
 		local revivor = nzRevive.Players[id].RevivePlayer
-		if IsValid(revivor) then
+		if IsValid(revivor) and revivor.NZRevWep then
 			revivor:SelectWeapon(revivor.NZRevWep)
 			timer.Simple(0.5, function()
-				if revivor:GetWeapon("nz_revive_morphine") then
+				if IsValid(revivor) and revivor:GetWeapon("nz_revive_morphine") then
 					revivor:StripWeapon("nz_revive_morphine") -- Remove the revivors viewmodel
 				end
 			end)
@@ -169,10 +169,10 @@ if SERVER then
 		if !nzRevive.Players[id] then return end
 
 		local revivor = nzRevive.Players[id].RevivePlayer
-		if IsValid(revivor) then -- This shouldn't happen as players can't die if they are currently being revived
+		if IsValid(revivor) and revivor.NZRevWep then -- This shouldn't happen as players can't die if they are currently being revived
 			revivor:SelectWeapon(revivor.NZRevWep)
 			timer.Simple(0.5, function()
-				if revivor:GetWeapon("nz_revive_morphine") then
+				if IsValid(revivor) and revivor:GetWeapon("nz_revive_morphine") then
 					revivor:StripWeapon("nz_revive_morphine") -- Remove the revivors if someone was reviving viewmodel
 				end
 			end)
